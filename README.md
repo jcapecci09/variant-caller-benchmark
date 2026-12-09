@@ -104,45 +104,42 @@ The pipeline generates a CSV file called `results.csv` containing benchmarking r
 
 ## Results
 
-### **Time & Computational Complexity**
+### Time and Computational Complexity
 
-| Metric | Figure |
-|:---|:---:|
-| A. Runtime (minutes) | ![Runtime](Figures/chr20/Time_mins.png) |
-| B. Maximum RAM Usage (GB) | ![Maximum RSS](Figures/chr20/Max_RSS_GB.png) |
-
-**Figure 1. Runtime and memory usage across variant callers.**
-(A) BCFtools had the shortest runtime, while GATK HaplotypeCaller had the longest. The runtime difference between the tools became more pronounced at higher sequencing coverage.
-(B) BCFtools also had the lowest maximum RAM usage, while GATK HaplotypeCaller had the highest.
-
----
-
-### **Accuracy**
-
-
-| A. Zoomed Out | B. Zoomed In |
+| A. Runtime (minutes) | B. Maximum RAM usage (GB) |
 |:---:|:---:|
-| ![F-measure Error Group 0.55](Figures/chr20/Error_Group_0.55_F-measure.png) | ![F-measure Error Group 0.95](Figures/chr20/Error_Group_0.95_F-measure.png) |
+| ![Runtime](Figures/chr20/Time_mins.png) | ![Maximum RSS](Figures/chr20/Max_RSS_GB.png) |
 
-**Figure 2. Average F-measure for each variant caller across sequencing coverage and error groups.** Each dot represents an individual observation (n = 20). Error bars were omitted because they were too closely spaced to distinguish clearly.
-
-(A) Zoomed-out view showing the distribution of all observations. F-measure generally decreased as read quality declined, with the largest reduction observed in FreeBayes.
-
-(B) Zoomed-in view highlighting the highest-performing observations. At sequencing coverage levels above 25x, FreeBayes achieved the highest F-measure regardless of error group.
+**Figure 1. Runtime and memory usage of each variant caller on chr20.**
+(A) BCFtools had the shortest runtime and GATK HaplotypeCaller the longest. The gap between tools widened as sequencing coverage increased.
+(B) BCFtools also used the least RAM and GATK HaplotypeCaller the most.
 
 ---
 
+### Accuracy
+
+| A. Full range (F-measure axis 0.55-1.00) | B. Zoomed in (F-measure axis 0.95-1.00) |
+|:---:|:---:|
+| ![F-measure, full range](Figures/chr20/Error_Group_0.55_F-measure.png) | ![F-measure, zoomed in](Figures/chr20/Error_Group_0.95_F-measure.png) |
+
+**Figure 2. Mean F-measure of each variant caller by sequencing coverage and error group.**
+Each dot is one observation (n = 20 per condition). Error bars are omitted because they were too small to distinguish from the points.
+(A) Full-range view of all observations. F-measure generally decreased as read quality declined, with the largest drop in FreeBayes.
+(B) Zoomed-in view of the highest-performing observations. At coverage above 25x, FreeBayes achieved the highest F-measure in every error group.
+
+---
+
+### Precision and Sensitivity
 
 | A. Precision | B. Sensitivity |
 |:---:|:---:|
-| ![Coverage Precision](Figures/chr20/Coverage_Precision.png) | ![Coverage Sensitivity](Figures/chr20/Coverage_Sensitivity.png) |
+| ![Precision by coverage](Figures/chr20/Coverage_Precision.png) | ![Sensitivity by coverage](Figures/chr20/Coverage_Sensitivity.png) |
 
 **Figure 3. Precision and sensitivity across sequencing coverage levels.**
+(A) BCFtools and GATK HaplotypeCaller had higher precision than FreeBayes at every coverage level.
+(B) FreeBayes had higher sensitivity than BCFtools and GATK HaplotypeCaller at every coverage level.
 
-(A) BCFtools and GATK HaplotypeCaller achieved higher precision than FreeBayes at every coverage level.
-
-(B) FreeBayes achieved higher sensitivity than BCFtools and GATK HaplotypeCaller at every coverage level.
-
+**Summary.** FreeBayes traded precision for sensitivity, which gave it the best F-measure at higher coverage, but it was also the most sensitive to degraded read quality. BCFtools was the fastest and lightest option, and GATK HaplotypeCaller was the most resource-intensive.
 
 
 ---
