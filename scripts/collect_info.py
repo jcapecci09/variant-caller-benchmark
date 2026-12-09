@@ -25,6 +25,7 @@ Author: Jimmy Capecci
 # import libraries
 from pathlib import Path
 import argparse
+import os
 
 def main():
 
@@ -40,6 +41,7 @@ def main():
     parser.add_argument('-s', '--seed', required=True, help='Seed used to simulate reads')
     parser.add_argument('--min_err', required=True, help='Coverage used to simulate reads')
     parser.add_argument('--max_err', required=True, help='Seed used to simulate reads')
+    parser.add_argument('--output_csv', required=True, help='CSV file name where results will be compiled')
 
     # grab arguments from command line
     args = parser.parse_args()
@@ -55,7 +57,8 @@ def main():
     min_err = args.min_err
 
     # set output csv path and dictionary for collection
-    output_csv = 'results.csv'
+    os.makedirs('Results', exist_ok=True)
+    output_csv = f'Results/{args.output_csv}'
     data_collector = {}
 
     # if results.csv doesnt exist intialize it with headers

@@ -64,6 +64,7 @@ def main():
     # set up parser with arguements
     parser = argparse.ArgumentParser(description='Runs benchmarking pipeline')
     parser.add_argument('-i', '--input', help='input parameters text file', required=True)
+    parser.add_argument('-o', '--output_csv', help='Output file name', required=False, default='results.csv')
     parser.add_argument('-a', '--aligner', help='Choose aligned minimap2 or bwa', required=False, default='minimap2')
 
     # parse arguements
@@ -119,7 +120,7 @@ def main():
                     # run pipeline
                     subprocess.run([
                         'snakemake',
-                        '-s', 'pipelines/improved.smk',
+                        '-s', 'pipelines/snakefile',
                         '--cores', '4',
                         f'--rerun-incomplete',
                         '--config',
@@ -129,7 +130,8 @@ def main():
                         f'folder={output}',
                         f'aligner={args.aligner}',
                         f'min-err={error_pair[0]}',
-                        f'max-err={error_pair[1]}'
+                        f'max-err={error_pair[1]}',
+                        f'output-csv={args.output_csv}'
                        
                     ], check=True)
 

@@ -1,0 +1,4 @@
+coverages: 5,10
+seed: 1,2
+chromosomes: chr22
+errors: 0.003:0.01,0.006:0.02

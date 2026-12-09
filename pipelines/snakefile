@@ -3,6 +3,9 @@ chromosome = config['chromosome']
 seed = config['seed']
 folder  = config['folder']
 aligner = config["aligner"]
+min_err = config['min-err']
+max_err = config['max-err']
+output_csv = config['output-csv']
 
 
 rule all:
@@ -102,9 +105,7 @@ rule generate_reads:
     params:
         min_err = 0.005,
         max_err = 0.03,
-        read_len = 150,
         frag_mean = 200,
-        frag_sd = 80,
         max_n = 0.1
 
 
@@ -120,6 +121,8 @@ rule generate_reads:
         -r {input.ref} \
         -v {input.vcf} \
         -o Data/{chromosome}/{folder}/simulated/sim \
+        --min-error-rate {min_err} \
+        --max-error-rate {max_err} \
         --coverage {coverage} \
         --seed {seed}
         '''
@@ -134,7 +137,6 @@ def get_aligner_index(wildcards):
     return []
 
 # Align simulated reads using minimap2
-
 rule align_reads:
     threads: 4
 
@@ -316,6 +318,7 @@ rule normalize_vcf:
         bcftools norm -f {input.ref} -Oz -o {output.norm_gatk} {input.gatk}
         bcftools index -t {output.norm_gatk}
         '''
+
 # Split dataset to extract only indels
 rule split_indels: 
     input:
@@ -588,6 +591,9 @@ rule append_to_csv:
             --gatk {input.gatk_bench} {input.gatk_all_acc} {input.gatk_indel_acc} {input.gatk_non_indel_acc} \
             --chromosome {chromosome} \
             --coverage {coverage} \
-            --seed {seed}
+            --seed {seed} \
+            --min_err {min_err} \
+            --max_err {max_err} \
+            --output {output_csv}
         touch {output}
         '''
