@@ -158,3 +158,12 @@ GATK HaplotypeCaller also achieved high precision, but it had the longest runtim
 </p>
 
 <p align="center"><em>Figure 4. Decision guide for choosing a variant caller.</em></p>
+
+## Limitations
+
+- **Single chromosome.** All results come from chr20, so they may not generalize to other chromosomes or to whole-genome data.
+- **Three variant callers.** Only BCFtools, FreeBayes and GATK HaplotypeCaller were compared, and other tools may perform differently.
+- **Fixed settings.** Each tool was run with one set of parameters, and tuning or filtering could change the precision and sensitivity trade-off.
+- **Simulated conditions.** Coverage levels and error groups were limited to the ones tested, and the 25x threshold in the decision guide is approximate.
+- **Aligner choice.** Reads were aligned with minimap2, and other aligners such as BWA may give different results.
+
