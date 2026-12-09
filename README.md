@@ -143,7 +143,18 @@ Each dot is one observation (n = 20 per condition). Error bars are omitted becau
 
 
 ---
+## Conclusion
 
-## Future Improvements
-- Expand output metrics to include separate precision and sensitivity measurements for indels and SNPs.
-- Create scripts to visualize benchmarking results using graphs.
+The best variant caller depends on sequencing coverage and on which type of error matters more for your study.
+
+- **Coverage below 25x:** use **BCFtools**. FreeBayes did not outperform it at lower coverage, and BCFtools was also the fastest and lightest tool.
+- **Coverage above 25x, to avoid missing real variants:** use **FreeBayes**. It had the highest sensitivity at every coverage level and the best F-measure above 25x, at the cost of lower precision.
+- **Coverage above 25x, to avoid false alarms:** use **BCFtools**. It had higher precision than FreeBayes while using far fewer computational resources.
+
+GATK HaplotypeCaller also achieved high precision, but it had the longest runtime and highest memory usage, so it is not included in the guide.
+
+<p align="center">
+  <img src="images/decision_guide.png" alt="Decision guide for choosing a variant caller based on sequencing coverage and error tolerance" width="450">
+</p>
+
+<p align="center"><em>Figure 4. Decision guide for choosing a variant caller.</em></p>
