@@ -74,7 +74,7 @@ conda activate variants
 python benchmark.py -i params.txt
 ```
 
-**Note:** To generate figures run the 'scripts/generate_charts.py' script
+**Note:** To generate figures run the `scripts/generate_charts.py` script
 
 ## Command Line Flags
 
@@ -129,7 +129,7 @@ For example, the indel columns for the same rows are:
 ---
 
 ## Results
-These results used the 'params.txt' file
+These results used the `params.txt` file
 
 ### Time and Computational Complexity
 
